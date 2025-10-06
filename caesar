@@ -9,8 +9,7 @@ my $key = 3;
 
 while (my $cleartext = <>){
 
-    my $ciphertext;
-
+    my $ciphertext = "";
     chomp $cleartext;
     for my $cleartext_letter (split (//, $cleartext)){
         if ($cleartext_letter eq " "){
@@ -20,8 +19,8 @@ while (my $cleartext = <>){
             $ciphertext .= chr ((ord ($cleartext_letter) - ord("A") + $key) % 26 + ord("A"));
         }
         else {
-            warn "$0: WARNING, non letter symbol found: " .
-                  "'$cleartext_letter' symbol will be skipped.\n";
+            warn("unrecognised symbol: " .
+                  "'$cleartext_letter', allowed symbols are [A-Z].");
         }
     }
      $ciphertext =~ s/(.{5})/$1 /g;
