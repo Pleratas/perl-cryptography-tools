@@ -9,19 +9,22 @@ my $key = 3;
 
 while (my $cleartext = <>){
 
+    my $ciphertext;
+
     chomp $cleartext;
     for my $cleartext_letter (split (//, $cleartext)){
         if ($cleartext_letter eq " "){
             next;
         }
         elsif  (ord('A') <= ord($cleartext_letter) && ord($cleartext_letter) <= ord('Z')){
-            my $ciphertext = chr ((ord ($cleartext_letter) - ord("A") + $key) % 26 + ord("A"));
-            print $ciphertext;
+            $ciphertext .= chr ((ord ($cleartext_letter) - ord("A") + $key) % 26 + ord("A"));
         }
         else {
             warn "$0: WARNING, non letter symbol found: " .
                   "'$cleartext_letter' symbol will be skipped.\n";
         }
     }
+     $ciphertext =~ s/(.{5})/$1 /g;
+    print $ciphertext;
     print "\n";
 }
