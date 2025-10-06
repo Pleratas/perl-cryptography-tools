@@ -11,7 +11,10 @@ while (my $cleartext = <>){
 
     chomp $cleartext;
     for my $cleartext_letter (split (//, $cleartext)){
-        if  (ord('A') <= ord($cleartext_letter) && ord($cleartext_letter) <= ord('Z')){
+        if ($cleartext_letter eq " "){
+            next;
+        }
+        elsif  (ord('A') <= ord($cleartext_letter) && ord($cleartext_letter) <= ord('Z')){
             my $ciphertext = chr ((ord ($cleartext_letter) - ord("A") + $key) % 26 + ord("A"));
             print $ciphertext;
         }
