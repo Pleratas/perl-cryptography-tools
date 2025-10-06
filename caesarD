@@ -1,0 +1,17 @@
+#!/bin/env perl
+#Programa įgyvendina Cezario šifrą. Iš standartinės įvesties nuskaito tekstą,
+#kiekvieną raidę perkelia $key pozicijų abėcėlėje ir išveda užšifruotą tekstą.
+#Programa teisingai veikia tik su didžiosiomis raidėmis (A–Z).
+
+use strict;
+use warnings;
+my $key = 3;
+
+while (my $cleartext = <>){
+    chomp $cleartext;
+    for my $cleartext_letter (split (//, $cleartext)){
+        my $ciphertext = chr ((ord ($cleartext_letter) - ord("A") + $key) % 26 + ord("A"));
+        print $ciphertext;
+    }
+    print "\n";
+}
