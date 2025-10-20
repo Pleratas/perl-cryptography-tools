@@ -7,6 +7,26 @@ use strict;
 use warnings;
 my $key = 3;
 
+# --- ADDED: komandinės eilutės raktas (+ validacija) ---
+if (@ARGV == 1) {
+    if ($ARGV[0] =~ /^\d+$/) {
+        $key = shift @ARGV;
+    } else {
+        warn "$0: Warning: Raktas turi būti sveikasis neneigiamas skaičius, naudojame numatytąjį ($key).\n";
+        shift @ARGV;
+    }
+} else {
+    warn "$0:Warning: Komandinėje eilutėje neįvestas raktas, naudojame numatytąjį ($key).\n";
+}
+
+# --- ADDED: režimo parinkimas pagal failo pavadinimą ---
+if ($0 =~ /decrypt/) {
+    $key = -$key;
+}
+if ($0 =~ /encrypt/) {
+    $key = $key;
+}
+
 while (my $cleartext = <>){
 
     my $ciphertext = "";
@@ -19,11 +39,12 @@ while (my $cleartext = <>){
             $ciphertext .= chr ((ord ($cleartext_letter) - ord("A") + $key) % 26 + ord("A"));
         }
         else {
-            warn("unrecognised symbol: " .
-                  "'$cleartext_letter', allowed symbols are [A-Z].");
+            # --- CHANGED/ADDED: aiškesnis perspėjimas + 'x' išvedimas netinkamiems simboliams ---
+            warn "$0:Warning: Netinkamas simbolis '$cleartext_letter' eilutėje $., išvedame 'x'. Tik didžiosios A-Z galimos.\n";
+            $ciphertext .= "x";
         }
     }
-     $ciphertext =~ s/(.{5})/$1 /g;
+    $ciphertext =~ s/(.{5})/$1 /g;
     print $ciphertext;
     print "\n";
 }
