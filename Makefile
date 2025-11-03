@@ -1,11 +1,22 @@
+
+TEST_DIR = tests
+DIFF_DIR = ${TEST_DIR}/diffs
+OUT_DIR = ${TEST_DIR}/outputs
+CASE_DIR = ${TEST_DIR}/cases
+APP = caesar
+
 .PHONY: all
 
-all: tests/diffs/caesar001.diff tests/diffs/caesar002.diff \
-	tests/diffs/caesar003.diff tests/diffs/caesar004.diff \
-	tests/diffs/caesar005.diff tests/diffs/caesar006.diff \
-	tests/diffs/caesar007.diff tests/diffs/caesar008.diff
+all: ${DIFF_DIR}/${APP}001.diff \
+	 ${DIFF_DIR}/${APP}002.diff \
+	 ${DIFF_DIR}/${APP}003.diff \
+	 ${DIFF_DIR}/${APP}004.diff \
+	 ${DIFF_DIR}/${APP}005.diff \
+	 ${DIFF_DIR}/${APP}006.diff \
+	 ${DIFF_DIR}/${APP}007.diff \
+	 ${DIFF_DIR}/${APP}008.diff \
 
-tests/diffs/caesar%.diff: tests/cases/caesar%.sh tests/outputs/caesar%.out caesar
+${DIFF_DIR}/${APP}%.diff: ${CASE_DIR}/${APP}%.sh ${OUT_DIR}/${APP}%.out ${APP}
 	./$< 2>&1 | diff $(word 2, $^) - > $@
 
 #$@ - tikslas, $< 1-as prerekvizitas, $^ - visi prerekvizitai, $* - kintanti vardo dalis
