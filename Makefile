@@ -11,7 +11,8 @@ DIFF_FILES = ${TEST_CASES:${CASE_DIR}/%.sh=${DIFF_DIR}/%.diff}
 all: ${DIFF_FILES}
 
 ${DIFF_DIR}/${APP}%.diff: ${CASE_DIR}/%.sh ${OUT_DIR}/%.out
-	./$< 2>&1 | diff $(word 2, $^) - > $@
+	./$< 2>&1 | diff $(word 2, $^) - > $@ || \
+	(echo Test $* Failed:; cat $@)
 
 clean:
 		rm -f ${DIFF_FILES}
