@@ -1,0 +1,48 @@
+#!/bin/env perl
+#Programa įgyvendina Cezario šifrą. Iš standartinės įvesties nuskaito tekstą,
+#kiekvieną raidę perkelia $key pozicijų abėcėlėje ir išveda užšifruotą tekstą.
+#Programa teisingai veikia tik su didžiosiomis raidėmis (A–Z).
+
+use strict;
+use warnings;
+my $key = 3;
+
+# --- UPDATED: komandinės eilutės raktas (+ paliekame failų argumentus) ---
+if (@ARGV && $ARGV[0] =~ /^\d+$/) {
+    # Pirmas argumentas yra raktas: panaudojame ir pašaliname jį iš @ARGV
+    $key = shift @ARGV;
+} else {
+    # Raktas neįvestas kaip pirmas argumentas – naudosime numatytąjį
+    # (failų pavadinimų neliečiame, <> juos perskaitys)
+    warn "$0:Warning: Komandinėje eilutėje neįvestas raktas, naudojame numatytąjį ($key).\n";
+}
+
+# --- ADDED: režimo parinkimas pagal failo pavadinimą ---
+if ($0 =~ /decrypt/) {
+    $key = -$key;
+}
+if ($0 =~ /encrypt/) {
+    $key = $key;
+}
+
+while (my $cleartext = <>){
+
+    my $ciphertext = "";
+    chomp $cleartext;
+    for my $cleartext_letter (split (//, $cleartext)){
+        if ($cleartext_letter eq " "){
+            next;
+        }
+        elsif  (ord('A') <= ord($cleartext_letter) && ord($cleartext_letter) <= ord('Z')){
+            $ciphertext .= chr ((ord ($cleartext_letter) - ord("A") + $key) % 26 + ord("A"));
+        }
+        else {
+            # --- CHANGED/ADDED: aiškesnis perspėjimas + 'x' išvedimas netinkamiems simboliams ---
+            warn "$0:Warning: Netinkamas simbolis '$cleartext_letter' eilutėje $., išvedame 'x'. Tik didžiosios A-Z galimos.\n";
+            $ciphertext .= "x";
+        }
+    }
+    $ciphertext =~ s/(.{5})/$1 /g;
+    print $ciphertext;
+    print "\n";
+}
