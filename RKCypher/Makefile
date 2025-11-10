@@ -17,5 +17,6 @@ ${DIFF_DIR}/${APP}%.diff: ${CASE_DIR}/%.sh ${OUT_DIR}/%.out
 
 clean:
 		rm -f ${DIFF_FILES}
+		rm -f tests/temp/*.txt
 
 # $@ - tikslas, $< 1-as prerekvizitas, $^ - visi prerekvizitai, $* - kintanti vardo dalis

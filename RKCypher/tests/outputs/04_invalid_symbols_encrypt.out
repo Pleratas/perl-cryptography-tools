@@ -1,0 +1,4 @@
+./otp-encrypt:WARNING: tests/inputs/04_msg.txt:1:4: Nepalaikomas simbolis '!'. Tik A–Z leidžiamos, pakeista į 'x'.
+./otp-encrypt:WARNING: tests/inputs/04_msg.txt:1:7: Nepalaikomas simbolis '#'. Tik A–Z leidžiamos, pakeista į 'x'.
+ABCxD ExF
+EXIT:1

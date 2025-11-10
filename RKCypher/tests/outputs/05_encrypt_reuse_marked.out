@@ -1,0 +1,2 @@
+./otp-encrypt:ERROR: tests/inputs/05_key_marked.txt:1:1: Raktas jau naudotas šifravimui; naudokite tik dešifravimui.
+EXIT:3
