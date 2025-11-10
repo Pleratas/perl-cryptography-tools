@@ -78,8 +78,13 @@ while (my $cleartext = <>){
             $ciphertext .= "x";
         }
     }
-    $ciphertext =~ s/(.{5})/$1 /g;
-    print $ciphertext, "\n";
+    $ciphertext =~ s/\s+//g;                    
+    my @groups = ($ciphertext =~ /.{1,5}/g);    # suskirstome po 5
+
+    while (@groups) {
+        my @line = splice @groups, 0, 13;       # daugiausia 13 grupių eilutei (5*13 + 12 tarpų = 77)
+        print join(' ', @line), "\n";
+}
 }
 
 #: jei šifravome ir raktas buvo FAILAS – pažymime failą pridėdami žymą pirmoje eilutėje
