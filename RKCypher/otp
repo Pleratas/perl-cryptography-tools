@@ -1,24 +1,44 @@
 #!/bin/env perl
 #Programa įgyvendina VIENKARTINIO BLOKO (OTP) šifrą su minimaliais pakeitimais.
-#Iš standartinės įvesties nuskaito tekstą (tik didžiosios A–Z, tarpai praleidžiami),
-#kiekvieną raidę perkelia pagal atitinkamą RAKTO RAIDĘ (A=0..Z=25).
-#OTP TAISYKLĖS: raktas turi būti atsitiktinis, vienkartinis ir bent jau tokio ilgio,
-#kiek yra šifruojamų raidžių. RAKTAS NEKARTOJAMAS.
+#... (komentarai kaip pas jus)
 
 use strict;
 use warnings;
 my $key = "";   #: vietoje skaitinio rakto naudosime teksto raktą (OTP) ---
 
+my $keyfile    = undef;                 # jei raktas ateina iš failo – saugosime kelią
+my $raw_key    = "";                    # originalus failo turinys (žymėjimui po šifravimo)
+my $mark_line  = "# This key was already used for encryption\n";
+
+#: režimo parinkimas pagal failo pavadinimą (encrypt/decrypt) ---
+my $dir = 1;                
+$dir = -1 if ($0 =~ /decrypt/);
+
 #: komandinės eilutės raktas kaip tekstas arba failas ---
 if (@ARGV) {
     my $arg = shift @ARGV;
     if (-f $arg) {
+        $keyfile = $arg;                
         open my $KEY, "<", $arg or die "$0:Error: Nepavyko atidaryti rakto failo '$arg': $!\n";
         local $/ = undef;
-        $key = <$KEY>;
+        $raw_key = <$KEY>;             
         close $KEY;
+
+        # Jei pirmoji eilutė yra žyma – tai raktas jau naudotas šifravimui
+        if ($raw_key =~ /\A\Q# This key was already used for encryption\E[^\n]*\n/) {
+            # Jei bandome ŠIFRUOTI – draudžiame
+            if ($dir == 1) {
+                die "$0:Error: Šis rakto failas jau buvo naudotas šifravimui (pažymėtas pirmoje eilutėje). Naudokite tik dešifravimui.\n";
+            }
+        }
+
+        # Iš failo paimame rakto turinį IGNORUODAMI eilutes, prasidedančias '#'
+        my $filtered = $raw_key;
+        $filtered =~ s/^\s*#.*\R//mg; 
+        $key = $filtered;
     } else {
         $key = $arg; # tiesioginis rakto tekstas
+        # (nebandom žymėti, nes tai ne failas)
     }
 } else {
     die "$0:Error: OTP režime privalote pateikti raktą (tekstas arba failas) kaip pirmą argumentą.\n";
@@ -29,11 +49,7 @@ $key = uc $key;
 $key =~ s/[^A-Z]//g;
 die "$0:Error: Raktas po normalizavimo neturi A–Z raidžių.\n" if length($key) == 0;
 
-#: režimo parinkimas pagal failo pavadinimą (encrypt/decrypt) ---
-my $dir = 1;                 # šifravimas
-$dir = -1 if ($0 =~ /decrypt/);
-
-# Būsena: rakto pozicija (NEKARTOJAME rakto!)
+# Būsena: rakto pozicija 
 my $kpos = 0;
 my $total_letters = 0;
 
@@ -43,10 +59,9 @@ while (my $cleartext = <>){
 
     for my $cleartext_letter (split (//, $cleartext)){
         if ($cleartext_letter eq " "){
-            next; # tarpai praleidžiami – kaip ir anksčiau
+            next;
         }
         elsif  (ord('A') <= ord($cleartext_letter) && ord($cleartext_letter) <= ord('Z')){
-            # OTP taisyklė: jei rakto nebeužtenka – klaida (nekartojame)
             die "$0:Error: Rakto nepakanka (pozicija $kpos). OTP negalima kartoti rakto.\n"
                 if $kpos >= length($key);
 
@@ -59,7 +74,6 @@ while (my $cleartext = <>){
             $ciphertext .= chr($val + ord("A"));
         }
         else {
-            # kaip buvo: perspėjimas ir 'x' už neleistinus simbolius
             warn "$0:Warning: Netinkamas simbolis '$cleartext_letter' eilutėje $., išvedame 'x'. Tik didžiosios A-Z galimos.\n";
             $ciphertext .= "x";
         }
@@ -68,8 +82,12 @@ while (my $cleartext = <>){
     print $ciphertext, "\n";
 }
 
-# Pasibaigus įvedimui, jeigu rakto liko ženkli dalis – perspėjame (informacinis pranešimas)
-if (length($key) > $kpos) {
-    warn "$0:Info: OTP raktas panaudotas tik dalinai: $kpos iš ".length($key)." raidžių (nepanaudota ".(length($key)-$kpos).").\n";
+#: jei šifravome ir raktas buvo FAILAS – pažymime failą pridėdami žymą pirmoje eilutėje
+if ($dir && defined $keyfile) {
+    # Jei nebuvo pažymėtas – pridėti žymą kaip pirmą eilutę
+    unless ($raw_key =~ /\A\Q# This key was already used for encryption\E[^\n]*\n/) {
+        open my $KF, ">", $keyfile or die "$0:Error: Nepavyko pažymėti rakto failo '$keyfile': $!\n";
+        print $KF $mark_line, $raw_key;
+        close $KF or warn "$0:Warning: Nepavyko tvarkingai uždaryti rakto failo '$keyfile': $!\n";
+    }
 }
-warn "$0:Info: Apdorota raidžių (A–Z be tarpų): $total_letters.\n";
