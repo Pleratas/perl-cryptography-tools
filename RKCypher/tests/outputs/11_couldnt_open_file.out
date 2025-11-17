@@ -1,0 +1,2 @@
+./otp-encrypt:Error: Nepavyko atidaryti rakto failo 'tests/inputs/11_key.txt': Permission denied
+EXIT:13

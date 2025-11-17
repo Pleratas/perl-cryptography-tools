@@ -67,8 +67,8 @@ while (my $cleartext = <>){
         }
         elsif  (ord('A') <= ord($cleartext_letter) && ord($cleartext_letter) <= ord('Z')){
             if ($kpos >= length($key)) {
-                my $fname = defined $ARGV ? ($ARGV eq '-' ? 'STDIN' : $ARGV) : 'STDIN';
-                print STDERR "$0:ERROR: $fname:$.:$col: Per trumpas raktas šiai įvesčiai. Pratęskite raktą arba sutrumpinkite tekstą.\n";
+                print STDERR "$0:ERROR: line $.: column $col: Per trumpas raktas šiai įvesčiai. " . "
+                Pratęskite raktą arba sutrumpinkite tekstą.\n";
                 exit 2;
 }
 

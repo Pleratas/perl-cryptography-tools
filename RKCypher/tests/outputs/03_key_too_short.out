@@ -1,2 +1,3 @@
-./otp-encrypt:ERROR: tests/inputs/03_msg.txt:1:4: Per trumpas raktas šiai įvesčiai. Pratęskite raktą arba sutrumpinkite tekstą.
+./otp-encrypt:ERROR: line 1: column 4: Per trumpas raktas šiai įvesčiai. 
+                Pratęskite raktą arba sutrumpinkite tekstą.
 EXIT:2
