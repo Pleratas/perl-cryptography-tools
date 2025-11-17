@@ -1,0 +1,3 @@
+./otp-encrypt:Error: Nepavyko pažymėti rakto failo 'tests/inputs/11_key.txt': Permission denied
+LABAS D
+EXIT:13

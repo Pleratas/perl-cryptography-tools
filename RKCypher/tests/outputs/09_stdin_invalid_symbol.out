@@ -1,3 +1,3 @@
-./otp-encrypt:WARNING: STDIN:1:3: Nepalaikomas simbolis '!'. Tik A–Z leidžiamos, pakeista į 'x'.
+./otp-encrypt:WARNING:1:3: Nepalaikomas simbolis '!'. Tik A–Z leidžiamos, pakeista į 'x'.
 ABxCD
 EXIT:1

@@ -81,8 +81,7 @@ while (my $cleartext = <>){
             $ciphertext .= chr($val + ord("A"));
         }
         else {
-            my $fname = defined $ARGV ? ($ARGV eq '-' ? 'STDIN' : $ARGV) : 'STDIN';
-            print STDERR "$0:WARNING: $fname:$.:$col: Nepalaikomas simbolis '$cleartext_letter'. Tik A–Z leidžiamos, pakeista į 'x'.\n";
+            print STDERR "$0:WARNING:$.:$col: Nepalaikomas simbolis '$cleartext_letter'. Tik A–Z leidžiamos, pakeista į 'x'.\n";
             $had_invalid = 1;
             $ciphertext .= "x";
         }
@@ -98,12 +97,9 @@ while (my $cleartext = <>){
 
 #: jei šifravome ir raktas buvo FAILAS – pažymime failą pridėdami žymą pirmoje eilutėje
 if ($dir == 1 && defined $keyfile) {
-    # Jei nebuvo pažymėtas – pridėti žymą kaip pirmą eilutę
-    unless ($raw_key =~ /\A\Q# This key was already used for encryption\E[^\n]*\n/) {
         open my $KF, ">", $keyfile or die "$0:Error: Nepavyko pažymėti rakto failo '$keyfile': $!\n";
         print $KF $mark_line, $raw_key;
         close $KF or warn "$0:Warning: Nepavyko tvarkingai uždaryti rakto failo '$keyfile': $!\n";
-    }
 }
 
 exit(1) if $had_invalid;  # buvo nepalaikomų simbolių
