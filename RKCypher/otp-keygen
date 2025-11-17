@@ -1,0 +1,28 @@
+#!/bin/env perl
+use strict;
+use warnings;
+
+open my $F, "<", "/dev/urandom" or die $!;
+
+my %freq;
+my $total = 200_000_000;
+my $max   = 26 * 9;  # 234
+
+for (1..$total) {
+    my $n;
+    while (1) {
+        read $F, my $b, 1 or die $!;
+        $n = unpack "C", $b;
+        last if $n < $max;  # reject 234..255
+    }
+
+    my $ch = chr(65 + $n % 26);  # map evenly to A–Z
+    $freq{$ch}++;
+}
+
+close $F;
+
+for my $letter ('A' .. 'Z') {
+    my $count = $freq{$letter} // 0;
+    printf "%s: %8d  %6.3f%%\n", $letter, $count, ($count / $total) * 100;
+}
