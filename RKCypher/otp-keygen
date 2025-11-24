@@ -7,7 +7,7 @@ use warnings;
 open my $F, "<", "/dev/urandom" or die $!;
 
 my $key;
-my %freq;
+#my %freq;
 my $total = 200;
 my $max   = 26 * 9;  # 234
 
@@ -20,8 +20,10 @@ for (1..$total) {
     }
 
     my $ch = chr(65 + $n % 26);  # map evenly to A–Z
+    #$freq{$ch}++;
     $key .= $ch;
 }
+
 print $key;
 
 close $F;
