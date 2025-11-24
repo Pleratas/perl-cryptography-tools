@@ -1,6 +1,10 @@
 #!/bin/env perl
 #Programa įgyvendina VIENKARTINIO BLOKO (OTP) šifrą su minimaliais pakeitimais.
-
+#
+# Naudojimas:
+#   ./$0 raktas.txt tekstas.txt > sifras.txt
+#   ./$0 raktas.txt < tekstas.txt > sifras.txt
+#
 # USAGE:
 #   ./$0 key.txt plaintext.txt > cipher.txt
 #   ./$0 key.txt < plaintext.txt > cipher.txt
