@@ -1,11 +1,14 @@
 #!/bin/env perl
+
+#Atsitiktinio rakto generatorius bloknoto šifro programai.
 use strict;
 use warnings;
 
 open my $F, "<", "/dev/urandom" or die $!;
 
+my $key;
 my %freq;
-my $total = 200_000_000;
+my $total = 200;
 my $max   = 26 * 9;  # 234
 
 for (1..$total) {
@@ -17,12 +20,13 @@ for (1..$total) {
     }
 
     my $ch = chr(65 + $n % 26);  # map evenly to A–Z
-    $freq{$ch}++;
+    $key .= $ch;
 }
+print $key;
 
 close $F;
 
-for my $letter ('A' .. 'Z') {
-    my $count = $freq{$letter} // 0;
-    printf "%s: %8d  %6.3f%%\n", $letter, $count, ($count / $total) * 100;
-}
+#for my $letter ('A' .. 'Z') {
+#    my $count = $freq{$letter} // 0;
+#    printf "%s: %8d  %6.3f%%\n", $letter, $count, ($count / $total) * 100;
+#}
