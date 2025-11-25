@@ -1,13 +1,20 @@
 #!/bin/env perl
 #Programa įgyvendina VIENKARTINIO BLOKO (OTP) šifrą su minimaliais pakeitimais.
-#... (komentarai kaip pas jus)
+#
+# Naudojimas:
+#   ./$0 raktas.txt tekstas.txt > sifras.txt
+#   ./$0 raktas.txt < tekstas.txt > sifras.txt
+#
+# USAGE:
+#   ./$0 key.txt plaintext.txt > cipher.txt
+#   ./$0 key.txt < plaintext.txt > cipher.txt
 
 use strict;
 use warnings;
 my $key = "";   #: vietoje skaitinio rakto naudosime teksto raktą (OTP) ---
 
-my $keyfile    = undef;                 # jei raktas ateina iš failo – saugosime kelią
-my $raw_key    = "";                    # originalus failo turinys (žymėjimui po šifravimo)
+my $keyfile    = undef;      # jei raktas ateina iš failo – saugosime kelią
+my $raw_key    = "";         # originalus failo turinys (žymėjimui po šifravimo)
 my $mark_line  = "# This key was already used for encryption\n";
 my $had_invalid = 0;
 
@@ -18,18 +25,26 @@ $dir = -1 if ($0 =~ /decrypt/);
 #: komandinės eilutės raktas kaip tekstas arba failas ---
 if (@ARGV) {
     my $arg = shift @ARGV;
+
     if (-f $arg) {
         $keyfile = $arg;                
-        open my $KEY, "<", $arg or die "$0:Error: Nepavyko atidaryti rakto failo '$arg': $!\n";
+        open my $KEY, "<", $arg
+          or die "$0:Error: Nepavyko atidaryti rakto failo '$arg': $!\n";
+
         local $/ = undef;
         $raw_key = <$KEY>;             
         close $KEY;
 
         # Jei pirmoji eilutė yra žyma – tai raktas jau naudotas šifravimui
-        if ($raw_key =~ /\A\Q# This key was already used for encryption\E[^\n]*\n/) {
+        if (
+            $raw_key =~ 
+            /\A\Q# This key was already used for encryption\E[^\n]*\n/
+            ) {
             # Jei bandome ŠIFRUOTI – draudžiame
             if ($dir == 1) {
-                print STDERR "$0:ERROR: $arg:1:1: Raktas jau naudotas šifravimui; naudokite tik dešifravimui.\n";
+                print STDERR
+                 "$0:ERROR: $arg:1:1: Raktas jau naudotas šifravimui; "
+                 . "naudokite tik dešifravimui.\n";
                 exit 3;
             }
         }
@@ -38,18 +53,23 @@ if (@ARGV) {
         my $filtered = $raw_key;
         $filtered =~ s/^\s*#.*\R//mg; 
         $key = $filtered;
-    } else {
+    } 
+    else {
         $key = $arg; # tiesioginis rakto tekstas
         # (nebandom žymėti, nes tai ne failas)
     }
-} else {
-    die "$0:Error: OTP režime privalote pateikti raktą (tekstas arba failas) kaip pirmą argumentą.\n";
+} 
+else {
+    die "$0:Error: OTP režime privalote pateikti raktą " 
+    . "(tekstas arba failas) kaip pirmą argumentą.\n";
 }
 
 # Normalizuojame raktą į A–Z ir paruošiame poslinkius
 $key = uc $key;
 $key =~ s/[^A-Z]//g;
-die "$0:Error: Raktas po normalizavimo neturi A–Z raidžių.\n" if length($key) == 0;
+
+die "$0:Error: Raktas po normalizavimo neturi A–Z raidžių.\n"
+ if length($key) == 0;
 
 # Būsena: rakto pozicija 
 my $kpos = 0;
@@ -62,15 +82,20 @@ while (my $cleartext = <>){
 
     for my $cleartext_letter (split (//, $cleartext)){
         $col++;
+
         if ($cleartext_letter eq " "){
             next;
         }
-        elsif  (ord('A') <= ord($cleartext_letter) && ord($cleartext_letter) <= ord('Z')){
+        elsif  (
+            ord('A') <= ord($cleartext_letter) 
+            && ord($cleartext_letter) <= ord('Z')
+            ) {
             if ($kpos >= length($key)) {
-                print STDERR "$0:ERROR: line $.: column $col: Per trumpas raktas šiai įvesčiai. " . "
-                Pratęskite raktą arba sutrumpinkite tekstą.\n";
+                print STDERR
+                 "$0:ERROR: line $.: column $col: Per trumpas raktas šiai "
+                 . "įvesčiai. Pratęskite raktą arba sutrumpinkite tekstą.\n";
                 exit 2;
-}
+            }
 
             my $p = ord($cleartext_letter) - ord("A");
             my $k = ord(substr($key, $kpos, 1)) - ord('A'); # A=0..Z=25
@@ -81,7 +106,9 @@ while (my $cleartext = <>){
             $ciphertext .= chr($val + ord("A"));
         }
         else {
-            print STDERR "$0:WARNING:$.:$col: Nepalaikomas simbolis '$cleartext_letter'. Tik A–Z leidžiamos, pakeista į 'x'.\n";
+            print STDERR
+             "$0:WARNING:$.:$col: Nepalaikomas simbolis '$cleartext_letter'. "
+             . "Tik A–Z leidžiamos, pakeista į 'x'.\n";
             $had_invalid = 1;
             $ciphertext .= "x";
         }
@@ -90,16 +117,25 @@ while (my $cleartext = <>){
     my @groups = ($ciphertext =~ /.{1,5}/g);    # suskirstome po 5
 
     while (@groups) {
-        my @line = splice @groups, 0, 13;       # daugiausia 13 grupių eilutei (5*13 + 12 tarpų = 77)
+        my @line = splice @groups, 0, 13;       
+        # daugiausia 13 grupių eilutei (5*13 + 12 tarpų = 77)
         print join(' ', @line), "\n";
-}
+    }
 }
 
-#: jei šifravome ir raktas buvo FAILAS – pažymime failą pridėdami žymą pirmoje eilutėje
+#: jei šifravome ir raktas buvo FAILAS –
+# - pažymime failą pridėdami žymą pirmoje eilutėje
 if ($dir == 1 && defined $keyfile) {
-        open my $KF, ">", $keyfile or die "$0:Error: Nepavyko pažymėti rakto failo '$keyfile': $!\n";
+        open my $KF, ">", $keyfile
+         or die
+         "$0:Error: Nepavyko pažymėti rakto failo '$keyfile': $!\n";
+
         print $KF $mark_line, $raw_key;
-        close $KF or warn "$0:Warning: Nepavyko tvarkingai uždaryti rakto failo '$keyfile': $!\n";
+
+        close $KF
+         or warn
+         "$0:Warning: Nepavyko tvarkingai uždaryti rakto failo "
+         . "'$keyfile': $!\n";
 }
 
 exit(1) if $had_invalid;  # buvo nepalaikomų simbolių
