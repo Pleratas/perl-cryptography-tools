@@ -19,4 +19,7 @@ clean:
 		rm -f ${DIFF_FILES}
 		rm -f tests/temp/*.txt
 
+list_diff:
+		@find ${DIFF_DIR} -name '*.diff' -size +0 | sort
+
 # $@ - tikslas, $< 1-as prerekvizitas, $^ - visi prerekvizitai, $* - kintanti vardo dalis

@@ -18,4 +18,7 @@ ${DIFF_DIR}/${APP}%.diff: ${CASE_DIR}/%.sh ${OUT_DIR}/%.out
 clean:
 		rm -f ${DIFF_FILES}
 
+list_diff:
+		@find ${DIFF_DIR} -name '*.diff' -size +0 | sort
+
 # $@ - tikslas, $< 1-as prerekvizitas, $^ - visi prerekvizitai, $* - kintanti vardo dalis
