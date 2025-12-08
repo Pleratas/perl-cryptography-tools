@@ -6,9 +6,11 @@ CASE_DIR = ${TEST_DIR}/cases
 TEST_CASES = $(wildcard ${CASE_DIR}/*.sh)
 DIFF_FILES = ${TEST_CASES:${CASE_DIR}/%.sh=${DIFF_DIR}/%.diff}
 
-.PHONY: all list_diff
+.PHONY: all tests check
 
-all: ${DIFF_FILES}
+all: tests
+
+check tests : ${DIFF_FILES}
 
 ${DIFF_DIR}/${APP}%.diff: ${CASE_DIR}/%.sh ${OUT_DIR}/%.out
 	@echo -n $*:
@@ -18,7 +20,7 @@ ${DIFF_DIR}/${APP}%.diff: ${CASE_DIR}/%.sh ${OUT_DIR}/%.out
 clean:
 		rm -f ${DIFF_FILES}
 
-.PHONY: listdiff
+.PHONY: listdiff check tests
 
 listdiff:
 		@find ${DIFF_DIR} -name '*.diff' -size +0 | sort
