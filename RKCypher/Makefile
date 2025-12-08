@@ -6,7 +6,7 @@ CASE_DIR = ${TEST_DIR}/cases
 TEST_CASES = $(wildcard ${CASE_DIR}/*.sh)
 DIFF_FILES = ${TEST_CASES:${CASE_DIR}/%.sh=${DIFF_DIR}/%.diff}
 
-.PHONY: all list_diff
+.PHONY: all
 
 all: ${DIFF_FILES}
 
@@ -19,9 +19,11 @@ clean:
 		rm -f ${DIFF_FILES}
 		rm -f tests/temp/*.txt
 
-.PHONY: listdiff
+.PHONY: listdiff check tests
 
 listdiff:
 		@find ${DIFF_DIR} -name '*.diff' -size +0 | sort
+
+check tests : ${DIFF_FILES}
 
 # $@ - tikslas, $< 1-as prerekvizitas, $^ - visi prerekvizitai, $* - kintanti vardo dalis
