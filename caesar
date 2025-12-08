@@ -14,7 +14,8 @@ if (@ARGV && $ARGV[0] =~ /^\d+$/) {
 } else {
     # Raktas neįvestas kaip pirmas argumentas – naudosime numatytąjį
     # (failų pavadinimų neliečiame, <> juos perskaitys)
-    warn "$0:Warning: Komandinėje eilutėje neįvestas raktas, naudojame numatytąjį ($key).\n";
+    warn "$0:Warning: Komandinėje eilutėje neįvestas raktas,"
+    ." naudojame numatytąjį ($key).\n";
 }
 
 # --- ADDED: režimo parinkimas pagal failo pavadinimą ---
@@ -33,12 +34,20 @@ while (my $cleartext = <>){
         if ($cleartext_letter eq " "){
             next;
         }
-        elsif  (ord('A') <= ord($cleartext_letter) && ord($cleartext_letter) <= ord('Z')){
-            $ciphertext .= chr ((ord ($cleartext_letter) - ord("A") + $key) % 26 + ord("A"));
+        elsif  
+            (
+                ord('A') <= ord($cleartext_letter)
+                && ord($cleartext_letter) <= ord('Z'))
+                {
+            $ciphertext .= chr (
+                (ord ($cleartext_letter) - ord("A") + $key) % 26 + ord("A")
+                               );
         }
         else {
-            # --- CHANGED/ADDED: aiškesnis perspėjimas + 'x' išvedimas netinkamiems simboliams ---
-            warn "$0:Warning: Netinkamas simbolis '$cleartext_letter' eilutėje $., išvedame 'x'. Tik didžiosios A-Z galimos.\n";
+            #: aiškesnis perspėjimas + 'x' išvedimas netinkamiems simboliams ---
+            warn
+             "$0:Warning: Netinkamas simbolis '$cleartext_letter'"
+             ." eilutėje $., išvedame 'x'. Tik didžiosios A-Z galimos.\n";
             $ciphertext .= "x";
         }
     }
