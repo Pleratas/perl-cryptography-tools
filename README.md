@@ -58,7 +58,8 @@ The same key must be used for decryption
 
 Usage example:
 
-echo "HELLO" | perl otp key.txt
+./otp key.txt plaintext.txt > cipher.txt
+./otp key.txt < plaintext.txt > cipher.txt
 
 
 LT:
@@ -73,7 +74,8 @@ Tas pats raktas turi būti naudojamas ir iššifravimui
 
 Naudojimo pavyzdys:
 
-echo "HELLO" | perl otp key.txt
+./otp raktas.txt tekstas.txt > sifras.txt
+./otp raktas.txt < tekstas.txt > sifras.txt
 
 -------------------------------------------------------------------------------
 
