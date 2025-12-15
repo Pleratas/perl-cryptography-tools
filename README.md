@@ -90,7 +90,7 @@ Output is written to standard output or a file
 
 Usage example:
 
-perl otp-keygen plaintext.txt > key.txt
+./otp-keygen > key.txt
 
 
 LT:
@@ -104,7 +104,7 @@ Rezultatas išvedamas į standartinę išvestį arba failą
 
 Naudojimo pavyzdys:
 
-perl otp-keygen plaintext.txt > key.txt
+./otp-keygen > key.txt
 
 -------------------------------------------------------------------------------
 
