@@ -1,125 +1,83 @@
-Overview / Apžvalga
+# Cryptography Programs in Perl
 
-EN:
-This repository contains three simple cryptography-related programs written in Perl.
-All programs operate using standard input/output and are intended for educational purposes.
+## Overview
 
-LT:
-Šiame repozitoriume yra trys Perl kalba parašytos su kriptografija susijusios programos.
-Visos programos naudoja standartinę įvestį/išvestį ir yra skirtos mokomiesiems tikslams.
+This repository contains simple cryptography-related programs written in Perl.  
+The programs operate using standard input/output and were created for educational purposes.
 
---------------------------------------------------------------------------------
+The project was originally developed using SVN and later migrated to Git while preserving the version history.
 
-Programs / Programos
-1. caesar
+## Programs
 
-EN:
-This program implements the Caesar cipher. It reads text from standard input, shifts each uppercase letter by a fixed number of positions in the alphabet, and outputs the encrypted text.
+### 1. `caesar`
 
-Works only with uppercase letters A–Z
+Implements the Caesar cipher. It reads text from standard input, shifts each uppercase letter by a fixed number of positions in the alphabet, and outputs the encrypted text.
 
-Default shift key: 3
+Main characteristics:
 
-A custom shift key can be provided as the first command-line argument
+- Works with uppercase letters `A-Z`
+- Default shift key: `3`
+- A custom shift key can be provided as the first command-line argument
+- Uses standard input and standard output
 
-Usage example:
+Usage examples:
 
+```bash
 echo "HELLO" | perl caesar
 echo "HELLO" | perl caesar 5
+```
 
+The repository also includes symbolic links:
 
-LT:
-Ši programa įgyvendina Cezario šifrą. Ji nuskaito tekstą iš standartinės įvesties, kiekvieną didžiąją raidę perkelia per nustatytą skaičių pozicijų abėcėlėje ir išveda užšifruotą tekstą.
+```text
+caesar_encrypt -> caesar
+caesar_decrypt -> caesar
+```
 
-Veikia tik su didžiosiomis raidėmis A–Z
+### 2. `otp`
 
-Numatytoji rakto reikšmė: 3
+Implements a simple One-Time Pad (OTP) encryption scheme. It reads plaintext from standard input and encrypts it using a key read from a file.
 
-Pasirinktinis raktas gali būti perduotas kaip pirmasis komandinės eilutės argumentas
+Main characteristics:
 
-Naudojimo pavyzdys:
+- Works with uppercase letters `A-Z`
+- Requires an external key file
+- The same key must be used for decryption
+- Uses standard input and standard output
 
-echo "HELLO" | perl caesar
-echo "HELLO" | perl caesar 5
+Usage examples:
 
---------------------------------------------------------------------------------
-
-2. otp
-
-EN:
-This program implements a simple One-Time Pad (OTP) encryption scheme.
-It reads plaintext from standard input and encrypts it using a key read from a file.
-
-Assumes uppercase letters A–Z
-
-Requires an external key file
-
-The same key must be used for decryption
-
-Usage example:
-
-./otp key.txt plaintext.txt > cipher.txt
+```bash
 ./otp key.txt < plaintext.txt > cipher.txt
+./otp key.txt plaintext.txt > cipher.txt
+```
 
+### 3. `otp-keygen`
 
-LT:
-Ši programa įgyvendina paprastą vienkartinio bloko šifro (One-Time Pad, OTP) algoritmą.
-Ji nuskaito tekstą iš standartinės įvesties ir užšifruoja jį naudodama raktą iš failo.
+Generates a random key suitable for use with the OTP encryption program.
 
-Dirba su didžiosiomis raidėmis A–Z
+Main characteristics:
 
-Reikalingas išorinis rakto failas
-
-Tas pats raktas turi būti naudojamas ir iššifravimui
-
-Naudojimo pavyzdys:
-
-./otp raktas.txt tekstas.txt > sifras.txt
-./otp raktas.txt < tekstas.txt > sifras.txt
-
--------------------------------------------------------------------------------
-
-3. otp-keygen
-
-EN:
-This program generates a random key suitable for use with the OTP encryption program.
-
-Generates a key consisting of uppercase letters A–Z
-
-Key length is determined by the input file length
-
-Output is written to standard output or a file
+- Generates a key consisting of uppercase letters `A-Z`
+- Key length is determined by the input length
+- Output is written to standard output or redirected to a file
 
 Usage example:
 
+```bash
 ./otp-keygen > key.txt
+```
 
+## Requirements
 
-LT:
-Ši programa generuoja atsitiktinį raktą, tinkamą naudoti su OTP šifravimo programa.
+- Perl 5
+- Unix-like environment, such as Linux, macOS, or WSL
 
-Generuojamas raktas iš didžiųjų raidžių A–Z
+## Version Control
 
-Rakto ilgis atitinka įvesties failo ilgį
+This project was originally maintained in an SVN repository.  
+It was later migrated to Git so that the development history could be preserved and shared on GitHub.
 
-Rezultatas išvedamas į standartinę išvestį arba failą
+## Notes
 
-Naudojimo pavyzdys:
-
-./otp-keygen > key.txt
-
--------------------------------------------------------------------------------
-
-Requirements / Reikalavimai
-
-EN:
-
-Perl 5
-
-Unix-like environment (Linux, macOS, WSL)
-
-LT:
-
-Perl 5
-
-Unix tipo aplinka (Linux, macOS, WSL)
+This repository was created as part of university programming coursework. It demonstrates command-line tool development, basic cryptography concepts, testing, documentation, and version control workflow.
