@@ -1,0 +1,26 @@
+# Compiled/object files
+*.o
+*.obj
+*.exe
+*.out
+
+# Logs and temporary files
+*.log
+*.tmp
+*.aux
+
+# Coverage files
+coverage/
+covarage/
+*.gcda
+*.gcno
+*.gcov
+
+# Build folders
+bin/
+.obj/
+
+# Editor/system files
+.vscode/
+.idea/
+.DS_Store
